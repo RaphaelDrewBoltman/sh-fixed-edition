@@ -8,7 +8,7 @@ static RpClump* __cdecl SpotlightClumpRender(RpClump* clump)
     return RpClumpRender(clump);
 }
 
-void ChaotixSpotlight()
+void ChaotixSFALight()
 {
     WriteCall((void*)0x588f84, SpotlightClumpRender);
 }

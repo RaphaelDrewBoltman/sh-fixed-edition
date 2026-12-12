@@ -137,11 +137,12 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="chaotixspotlight.h" />
+    <ClInclude Include="chaotixsfalight.h" />
     <ClInclude Include="config.h" />
     <ClInclude Include="FastFunctionHook.hpp" />
     <ClInclude Include="helper.h" />
     <ClInclude Include="advcheese.h" />
+    <ClInclude Include="langtypoE.h" />
     <ClInclude Include="ReloadedModConfig.h" />
     <ClInclude Include="stagespeedcap.h" />
     <ClInclude Include="framework.h" />
@@ -152,9 +153,10 @@
     <ClInclude Include="UsercallFunctionHandler.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="chaotixspotlight.cpp" />
+    <ClCompile Include="chaotixsfalight.cpp" />
     <ClCompile Include="dllmain.cpp" />
     <ClCompile Include="FastFunctionHook.cpp" />
+    <ClCompile Include="langtypoE.cpp" />
     <ClCompile Include="mod.cpp" />
     <ClCompile Include="stagespeedcap.cpp" />
     <ClCompile Include="advcheese.cpp" />
@@ -167,8 +169,8 @@
     <ClCompile Include="ptclplay.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="ConfigSchema.json" />
-    <None Include="ModConfig.json" />
+    <None Include="configschema.json" />
+    <None Include="modconfig.json" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

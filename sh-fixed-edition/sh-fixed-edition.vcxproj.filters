@@ -51,7 +51,10 @@
     <ClInclude Include="config.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="chaotixspotlight.h">
+    <ClInclude Include="chaotixsfalight.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="langtypoE.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
@@ -77,15 +80,18 @@
     <ClCompile Include="ptclplay.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="chaotixspotlight.cpp">
+    <ClCompile Include="chaotixsfalight.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="langtypoE.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="ModConfig.json">
+    <None Include="modconfig.json">
       <Filter>Resource Files</Filter>
     </None>
-    <None Include="ConfigSchema.json">
+    <None Include="configschema.json">
       <Filter>Resource Files</Filter>
     </None>
   </ItemGroup>

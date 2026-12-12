@@ -3,9 +3,10 @@
 #include "MemAccess.h"
 #include "config.h"
 #include "advcheese.h"
+#include "chaotixsfalight.h"
+#include "langtypoE.h"
 #include "stagespeedcap.h"
 #include "ptclplay.h"
-#include "chaotixspotlight.h"
 
 const char* DarkChaosEmeEnumMembers[] = {
     "Untouched",
@@ -51,11 +52,11 @@ void DemoMode(bool enable)
 
 // Debug Menu Scale
 /// The debug menu text doesn't resize properly, causing them to be smaller at bigger screen resolutions.
-/////   debugcaling.h / debugcaling.cpp
+/////   debugscaling.h / debugcaling.cpp
 
 // Menu Prompt Text Scale
 /// The text on the menu prompts and credits don't resize properly, causing them to be smaller at bigger screen resolutions.
-/////   promptcaling.h / promptcaling.cpp
+/////   promptscaling.h / promptscaling.cpp
 
 // Knuckles Cut-Off Line
 /// Knuckles gets cut-off by the screen fade.
@@ -78,7 +79,7 @@ void VoiceTimerRange_TSonic()
 
 // Speed Formation Damage Stun Fix
 /// Fixes the Damage Stun on Speed Formation Characters (Sonic/Super, Shadow, Amy, Espio).
-/// Courtesy of Ryan Bevins for finding the fix originally!
+/// Courtesy of Ryan Bevins for finding the fix originally
 void SpdDamJmp()
 {
     WriteData((char*)0x5CF2DD, (char)0xEB);
@@ -121,7 +122,7 @@ void conifg_TDarkChaosEme(TDarkChaosEme selection)
 
 // Chaotix Recital's Wrong Spotlight Colors
 /// Spotlights for Team Chaotix's Team Blast are seemingly using one color (all purple) instead of three (purple, orange and green).
-//////   !!! WIP !!!
+/////   chaotixsfalight.h / chaotixsfalight.cpp
 
 // Fade-Out Effects
 /// Unlike on consoles, Some effects don't fade-out on PC.
@@ -243,7 +244,7 @@ void BobCrown()
 //////   stagespeedcap.h / stagespeedcap.cpp
 
 // TXC (Texture Pattern Animation)
-/// Makes use of texture animation (similar to PS2 port) rather than indirect shaders.
+/// Makes use of texture animation (similar to PS2 port) rather than indirect shaders when disabled.
 void IndirectOFF(bool enabled)
 {
     if (enabled)
@@ -483,6 +484,7 @@ static void InitMod()
     config.DemoMode = user.get_bool("DemoMode", config.DemoMode);
     config.ADV_PL_Cheese = user.get_bool("ADV_PL_Cheese", config.ADV_PL_Cheese);
     config.TDarkChaosEmeEnum = (TDarkChaosEme)user.get_enum("TDarkChaosEmeEnum", DarkChaosEmeEnumMembers, 3, (int)config.TDarkChaosEmeEnum);
+	config.StageSpeedCap = user.get_bool("StageSpeedCap", config.StageSpeedCap);
     config.IndirectOFF = user.get_bool("IndirectOFF", config.IndirectOFF);
     config.Exit = user.get_bool("Exit", config.Exit);
 
@@ -496,20 +498,24 @@ static void InitMod()
     SpdDamJmp();
     ShTornado();
     conifg_TDarkChaosEme(config.TDarkChaosEmeEnum);
+    ChaotixSFALight();
     SignalFlick();
     BobCrown();
     /*LensFlareScaling();*/
-    StageSpeedCap();
+    if (config.StageSpeedCap)
+        StageSpeedCap();
     IndirectOFF(config.IndirectOFF);
     stg03Pipe();
     stg03PipeGlass();
     stg09RootBall();
     stg14UFO();
     PtclPlay();
+    e0015_00EG();
+    e0306_01EG();
+    e0316_01VC();
     /*StaffRollScaling();*/
     Exit(config.Exit);
-    ChaotixSpotlight();
-}
+    }
 
 // ReloadedEx entry point with config support
 RELOADED_MOD_CONFIG_IMPL(InitMod)

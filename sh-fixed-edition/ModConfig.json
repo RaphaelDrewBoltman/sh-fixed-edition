@@ -2,7 +2,7 @@
   "ModId": "sonicheroes.utils.fixededition",
   "ModName": "SH:FE",
   "ModAuthor": "DonutStopGaming, Kell, Raphael Drew Boltman",
-  "ModVersion": "2.00",
+  "ModVersion": "2.01",
   "ModDescription": "Compilation of code-based fixes and improvements regarding graphical/gameplay bugs and overall broken code for Sonic Heroes, alongside model/texture fixes.",
   "ModDll": "",
   "ModIcon": "preview.png",
