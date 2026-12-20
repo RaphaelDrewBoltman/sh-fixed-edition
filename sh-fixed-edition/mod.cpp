@@ -130,6 +130,7 @@ void conifg_TDarkChaosEme(TDarkChaosEme selection)
 
 // Signal Monitor Flickering
 /// Flickering animation present in GC/XB ports that is missing on PC.
+//////   we might have to check on this one soon... if we get XB Materials to work.
 void SignalFlick()
 {
     char SignalFlick1[] = {
@@ -510,6 +511,7 @@ static void InitMod()
     stg09RootBall();
     stg14UFO();
     PtclPlay();
+    /*Hardcoded Text:*/
     e0015_00EG();
     e0306_01EG();
     e0316_01VC();
