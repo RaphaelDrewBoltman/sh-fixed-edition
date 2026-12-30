@@ -512,6 +512,7 @@ static void InitMod()
     stg14UFO();
     PtclPlay();
     /*Hardcoded Text:*/
+    /*English*/
     e0015_00EG();
     e0306_01EG();
     e0316_01VC();
